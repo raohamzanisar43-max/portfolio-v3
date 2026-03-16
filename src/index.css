@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-dark-primary text-white font-sans leading-relaxed overflow-x-hidden;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-secondary;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-accent-blue rounded;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-blue-400;
+  }
+}
+
+@layer components {
+  .container {
+    @apply max-w-6xl mx-auto px-5;
+  }
+
+  .section {
+    @apply py-20 min-h-screen flex items-center;
+  }
+
+  .section-title {
+    @apply text-4xl font-bold mb-12 text-center bg-gradient-to-r from-accent-blue to-accent-cyan bg-clip-text text-transparent;
+  }
+
+  .btn {
+    @apply inline-block px-8 py-3 bg-gradient-to-r from-accent-blue to-accent-cyan text-white no-underline rounded-full font-semibold transition-all duration-300 border-none cursor-pointer text-base;
+  }
+
+  .btn:hover {
+    @apply -translate-y-0.5 shadow-lg shadow-accent-blue/30;
+  }
+
+  .card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-8 transition-all duration-300;
+  }
+
+  .card:hover {
+    @apply -translate-y-1 shadow-2xl shadow-accent-blue/20 border-accent-blue/30;
+  }
+
+  .fade-in {
+    @apply animate-fade-in;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent-blue to-accent-cyan bg-clip-text text-transparent;
+  }
+}
+
+/* Custom animations */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-blink {
+  animation: blink 1s infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out forwards;
+}
+
+@media (max-width: 768px) {
+  .section {
+    @apply py-16 min-h-0;
+  }
+  
+  .section-title {
+    @apply text-3xl;
+  }
+}
