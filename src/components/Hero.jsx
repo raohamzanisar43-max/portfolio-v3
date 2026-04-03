@@ -23,7 +23,7 @@ const Hero = () => {
     }, 300); // Speed of word appearance (300ms per word)
 
     return () => clearInterval(interval);
-  }, []);
+  }, [words]);
 
   return (
     <section id="home" className="section pt-32 relative overflow-hidden">
